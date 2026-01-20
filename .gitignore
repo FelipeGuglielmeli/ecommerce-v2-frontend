@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+### Claude Code & AI Agents ###
+# Arquivo de memória e configuração do agente
+CLAUDE.md
+*-GUIDE.md
+tmpclaude*
