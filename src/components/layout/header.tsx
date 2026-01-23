@@ -1,11 +1,13 @@
 'use client';
 
-import { Home, ShoppingCart, User } from 'lucide-react';
+import { Home, ShoppingCart, User, LogOut } from 'lucide-react';
 import Link from 'next/link';
 import { useCartContext } from '@/providers/cart-provider';
+import { useAuthContext } from '@/providers/auth-provider';
 
 export function Header() {
   const { itemCount } = useCartContext();
+  const { isAuthenticated, user, openAuthModal, logout } = useAuthContext();
 
   return (
     <header className="w-full">
@@ -31,18 +33,31 @@ export function Header() {
               />
             </div>
 
-            {/* Action icons */}
             <div className="flex items-center gap-4">
-              {/* Login */}
-              <button
-                className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors p-2 rounded-lg hover:bg-gray-100"
-                title="Entrar"
-              >
-                <User className="w-6 h-6" />
-                <span className="hidden sm:block text-sm font-medium">Entrar</span>
-              </button>
+              {isAuthenticated ? (
+                <div className="flex items-center gap-2">
+                  <span className="hidden sm:block text-sm font-medium text-gray-600">
+                    Ola, {user?.name?.split(' ')[0] || 'Usuario'}
+                  </span>
+                  <button
+                    onClick={logout}
+                    className="flex items-center gap-2 text-gray-600 hover:text-red-600 transition-colors p-2 rounded-lg hover:bg-gray-100"
+                    title="Sair"
+                  >
+                    <LogOut className="w-5 h-5" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  onClick={openAuthModal}
+                  className="flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors p-2 rounded-lg hover:bg-gray-100"
+                  title="Entrar"
+                >
+                  <User className="w-6 h-6" />
+                  <span className="hidden sm:block text-sm font-medium">Entrar</span>
+                </button>
+              )}
 
-              {/* Cart */}
               <Link
                 href="/cart"
                 className="relative flex items-center gap-2 text-gray-600 hover:text-blue-600 transition-colors p-2 rounded-lg hover:bg-gray-100"
